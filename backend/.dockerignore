@@ -1,0 +1,30 @@
+# Keep the Docker build context small + safe.
+
+# Python build artifacts
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtualenvs (built inside the container)
+venv/
+.venv/
+
+# Local dev data (never bake into image)
+.env
+.env.local
+projects.db
+chroma_db/
+uploads/
+*.log
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
+
+# Local-only docs not needed at runtime
+*.md
+!app/**/*.md

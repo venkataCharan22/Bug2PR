@@ -1,0 +1,71 @@
+# Pre-commit hooks for AI Debugging Copilot
+# Install: pip install pre-commit && pre-commit install
+
+repos:
+  # AI Code Analysis Hook
+  - repo: local
+    hooks:
+      - id: ai-code-analysis
+        name: AI Code Analysis
+        entry: python .github/scripts/pre_commit_analysis.py
+        language: python
+        pass_filenames: true
+        stages: [commit]
+        verbose: true
+        additional_dependencies:
+          - requests>=2.28.0
+      
+      - id: security-check
+        name: Security Check
+        entry: python .github/scripts/security_check.py
+        language: python
+        pass_filenames: true
+        stages: [commit]
+        types: [python, javascript, typescript]
+      
+      - id: code-quality-gate
+        name: Code Quality Gate
+        entry: python .github/scripts/quality_gate.py
+        language: python
+        pass_filenames: false
+        stages: [push]
+        always_run: true
+
+  # Standard code quality hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  # Python specific
+  - repo: https://github.com/psf/black
+    rev: 23.3.0
+    hooks:
+      - id: black
+        language_version: python3.10
+
+  - repo: https://github.com/pycqa/flake8
+    rev: 6.0.0
+    hooks:
+      - id: flake8
+        args: ['--max-line-length=120', '--ignore=E203,W503']
+
+  # JavaScript/TypeScript
+  - repo: https://github.com/pre-commit/mirrors-eslint
+    rev: v8.44.0
+    hooks:
+      - id: eslint
+        files: \.(js|jsx|ts|tsx)$
+        types: [file]
+        additional_dependencies:
+          - eslint@8.44.0
+          - eslint-config-prettier@8.8.0
+
+# Made with Bob
